@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Awan Lentera</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<style>
+body{margin:0 auto;max-width:640px;padding:20px;font-family:system-ui,sans-serif;background:#f1f5f9;color:#0f172a}
+button,input,.btn{font:inherit;min-height:44px;border-radius:12px;border:1px solid #cbd5e1;padding:0 12px;background:#fff;color:#0f172a;box-sizing:border-box}
+.p{background:#1d4ed8;color:#fff;border:0}
+.row{display:flex;gap:8px;margin:8px 0;flex-wrap:wrap}.row>*{flex:1}
+.btn{display:flex;align-items:center;justify-content:center}
+#grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#grid button{height:130px;overflow:hidden;padding:4px;overflow-wrap:anywhere;font-size:13px}
+#grid img{display:block;width:100%;height:95px;object-fit:cover;border-radius:8px}
+#login{display:grid;gap:12px;margin-top:80px;text-align:center}
+dialog{max-width:92vw;border:0;border-radius:16px}dialog img{max-width:100%}
+[hidden]{display:none!important}
+</style></head><body>
+<form id="login" hidden>
+  <h1>Awan Lentera</h1>
+  <input id="u" placeholder="Username" autocomplete="username" autocapitalize="none" required>
+  <input id="p" type="password" placeholder="Password" autocomplete="current-password" required>
+  <button class="p">Masuk</button>
+</form>
+<main id="app" hidden>
+  <h2 id="title"></h2><div id="status" role="status"></div>
+  <div class="row"><label class="btn p">Ambil foto<input id="cam" type="file" accept="image/*" capture="environment" hidden></label>
+  <label class="btn">Pilih file<input id="pick" type="file" multiple hidden></label></div>
+  <label><input id="hq" type="checkbox" style="min-height:0"> Kualitas tinggi</label>
+  <div class="row"><button id="back">Kembali</button><button id="mkdir">Folder baru</button><button id="sync">Sinkron</button></div>
+  <div id="grid"></div>
+  <div class="row"><button id="pass">Ganti password</button><button id="out">Keluar</button></div>
+</main>
+<dialog id="dlg"></dialog>
+<script src="app.js"></script>
+</body></html>
