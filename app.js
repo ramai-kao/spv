@@ -138,6 +138,7 @@ async function show(f) {
   row.append(
     button('Simpan offline', async () => { await put('blobs', 'f:' + f.id, blob); alert('Tersimpan'); }),
     link,
+    button('Pindah', () => moveForm(f)),
     button('Ganti nama', () => { const name = prompt('Nama baru', f.name); if (name) act('files.update', { id: f.id, name, baseVersion: f.version }); }),
     button('Hapus', () => { if (confirm('Pindahkan ke sampah?')) act('files.delete', { id: f.id }); }),
     button('Tutup', () => $('dlg').close(), 'p'));

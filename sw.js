@@ -1,5 +1,5 @@
-const C = 'lentera-v1';
-const SHELL = ['./', 'index.html', 'app.js', 'manifest.webmanifest', 'icon-192.png'];
+const C = 'lentera-v2';
+const SHELL = ['./', 'index.html', 'app.js', 'admin.js', 'manifest.webmanifest', 'icon-192.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(SHELL))));
 // Ambil versi terbaru dari jaringan; pakai cache saat offline.
 self.addEventListener('fetch', e => {
